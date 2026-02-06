@@ -1,20 +1,17 @@
+//  ANIMAÇÕES -> ANIMAÇÕES COM ROLAGEM
+
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
-/* SCROLL SUAVE*/
- ScrollSmoother.create({
-    smooth: 1.5,
-    effects: true,
-  });
+ScrollSmoother.create({
+  smooth: 1.5,
+  effects: true,
+});
 
-function animacoesPagina() {
-  /* ANIMACOES DE ENTRADA */
+function animarPagina() {
+  // ANIMAÇÕES HERO
+
   gsap.from(".hero", {
     opacity: 0,
-    duration: 1,
-  });
-
-  gsap.from("picture:nth-child(1)", {
-    y: -60,
     duration: 1,
   });
 
@@ -23,14 +20,20 @@ function animacoesPagina() {
     duration: 1,
   });
 
-  gsap.from(".cards", {
+  gsap.from("picture:nth-child(1)", {
+    y: -60,
+    duration: 1,
+  });
+
+  // ANIMACOES CARDS
+  gsap.from(".card", {
     opacity: 0,
-    filter: "blur(20px)",
-    stagger: 0.5,
+    filter: "blur(10px)",
+    stagger: 0.3,
     scrollTrigger: {
-      trigger: ".card",
+      trigger: ".cards",
       start: "0% 80%",
-      end: "100% 50%",
+      end: "100% 70%",
       scrub: true,
     },
   });
@@ -48,9 +51,10 @@ function animacoesPagina() {
     },
   });
 
+  // ANIMACOES FOOTER
   gsap.from("footer", {
-    y: -"-30%",
-    imediinmediateRanger: false,
+    y: "-30%",
+    immediateRender: false,
     scrollTrigger: {
       trigger: "footer",
       scrub: true,
@@ -59,29 +63,37 @@ function animacoesPagina() {
     },
   });
 
-  const textoSplite = document.querySelectorAll(".textSplit");
+  // LETRAS ANIMADAS
 
-  textoSplite.forEach((element) => {
-    const split = SplitText.create(element, {
-      type: "words,chars, lines",
+  // SELECIONE TODOS OS ELEMENTOS DA SUA PAGINA Q TEM A CLASSE .textoSplit
+  const grupoTextoSplit = document.querySelectorAll(".textoSplit");
+
+  // Animar cada elemento desse grupamento -> forEach
+
+  grupoTextoSplit.forEach((textoUnicoSplit) => {
+    const split = SplitText.create(textoUnicoSplit, {
+      type: "lines, words, chars",
       mask: "lines",
     });
 
     gsap.from(split.chars, {
-      y: 30,
+      y: 40,
       opacity: 0,
-      duration: 0.5,
-      stagger: 0.05,
+      duration: 0.3,
+      stagger: 0.03,
       scrollTrigger: {
-        trigger: element,
+        trigger: textoUnicoSplit,
       },
     });
   });
 }
 
+
+
+// PRELOADER -> CRIA TIMELINE
 const tl = gsap.timeline({
-  onComplete: () => {
-     animacoesPagina()
+  onComplete() {
+    animarPagina()
     gsap.to("#preloader", {
       opacity: 0,
       display: "none",
@@ -90,14 +102,11 @@ const tl = gsap.timeline({
 });
 
 tl.to("#preloader path", {
-  strokeDashoffset: 0,
-  duration: 1.4,
-});
-
-tl.to("#preloader path", {
   duration: 1,
   strokeDashoffset: 0,
-  fill: "rgb(168, 19, 19)",
 });
-
-
+tl.to("#preloader path", {
+  fill: "rgb(168, 19, 19)",
+  duration: 0.5,
+  strokeDashoffset: 0,
+});

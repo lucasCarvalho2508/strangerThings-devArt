@@ -20,28 +20,6 @@ body {
   font-family: "Poppins";
 }
 
-#preloader {
-  width: 100%;
-  height: 100vh;
-  background-color: #0c0102;
-  position: fixed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  svg {
-    width: 40vw;
-    height: auto;
-
-    path {
-      fill: rgba(168, 19, 19, 0.364);
-      stroke: rgb(168, 19, 19);
-      stroke-dasharray: 1400;
-      stroke-dashoffset: 1400;
-    }
-  }
-}
-
 button {
   font-family: "Poppins", sans-serif;
   cursor: pointer;
@@ -77,6 +55,29 @@ button {
   outline: none;
   padding: 16px 0px;
   border-bottom: 1px solid white;
+}
+
+/* PRELOADER */
+#preloader{
+  width: 100%;
+  height: 100vh;
+  background-color: #0c0102;
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  svg{
+    width: 40vw;
+    height: auto;
+
+    path{
+      fill: rgba(168, 19, 19, 0.364);
+      stroke: rgb(168, 19, 19);
+      stroke-dasharray: 640;
+      stroke-dashoffset: 640;
+    }
+  }
 }
 
 .bgMonstro {
@@ -218,8 +219,9 @@ ul {
 .secaoObrigado {
   flex-direction: column;
   align-items: center;
+  position: relative;
+  background-color: #0c0102;
   z-index: 2;
-  position: relative
 
   h2 {
     margin-bottom: 40px;
@@ -406,9 +408,6 @@ footer {
 
   .secaoObrigado {
     margin: 40px 0px 60px;
-    z-index: 2;
-    position: relative;
-    background-color: #0c0102;
     h2 {
       text-align: center;
     }
